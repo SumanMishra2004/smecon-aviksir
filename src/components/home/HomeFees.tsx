@@ -13,7 +13,7 @@ export default function HomeFees({ data }: { data?: FeesData | null }) {
 
   return (
     <section id="fees" className="bg-[var(--color-surface-low)] py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         {/* Section header */}
         <div className="text-center">
           <p className="text-xs uppercase tracking-widest text-[var(--color-outline)] mb-2">

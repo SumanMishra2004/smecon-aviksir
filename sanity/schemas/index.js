@@ -8,8 +8,12 @@ import importantDates from "./importantDates";
 import gallery from "./gallery";
 import callForPapers from "./callForPapers";
 import partners from "./partners";
+import videos from "./videos";
+import mediaCoverage from "./mediaCoverage";
+import conferencePhase from "./conferencePhase";
 
 export const schemaTypes = [
+  conferencePhase,
   siteSettings,
   hero,
   tracks,
@@ -20,4 +24,6 @@ export const schemaTypes = [
   gallery,
   callForPapers,
   partners,
+  videos,
+  mediaCoverage,
 ];

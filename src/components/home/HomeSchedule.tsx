@@ -51,7 +51,7 @@ export default function HomeSchedule({ data }: { data?: ImportantDatesData | nul
 
   return (
     <section id="schedule" className="bg-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         {/* Section header */}
         <div>
           <p className="text-xs uppercase tracking-widest text-[var(--color-outline)] mb-2">

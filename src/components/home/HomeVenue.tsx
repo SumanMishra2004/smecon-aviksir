@@ -10,7 +10,7 @@ export default function HomeVenue() {
       className="py-20 lg:py-28"
       style={{ background: "var(--color-surface)" }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
 
         {/* Section header */}
         <motion.div

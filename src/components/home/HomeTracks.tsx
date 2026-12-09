@@ -25,7 +25,7 @@ export default function HomeTracks({ data }: { data?: TracksData | null }) {
 
   return (
     <section id="tracks" className="bg-[var(--color-surface-container)] py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         {/* Section header */}
         <div className="flex justify-between flex-wrap gap-6 mb-12">
           <div>

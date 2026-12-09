@@ -14,20 +14,18 @@ export const client = createClient({
 
 const builder = createImageUrlBuilder(client);
 
-// Helper to build image URLs safely from Sanity image asset objects
-export const urlFor = (source: any) => {
+export const urlFor = (source: any): string | null => {
   if (!source) return null;
   if (typeof source === 'string') return source;
   try {
     return builder.image(source).url();
-  } catch (err) {
+  } catch {
     return null;
   }
 };
 
-/**
- * Interfaces for Sanity schemas
- */
+// ─── Interfaces ──────────────────────────────────────────────────────────────
+
 export interface SiteSettingsData {
   brandName?: string;
   brandYear?: string;
@@ -38,6 +36,16 @@ export interface SiteSettingsData {
   navLinks?: { label: string; href: string }[];
   organizerFooterText?: string;
   copyrightText?: string;
+}
+
+export interface ConferencePhaseData {
+  year?: string;
+  /** 'pre' | 'live' | 'post' */
+  phase?: string;
+  conferenceDate?: string;
+  registrationUrl?: string;
+  showCountdown?: boolean;
+  postConferenceMessage?: string;
 }
 
 export interface HeroData {
@@ -135,12 +143,65 @@ export interface GalleryItem {
   caption: string;
 }
 
+export interface GalleryVideoItem {
+  title?: string;
+  videoType?: 'youtube' | 'vimeo' | 'direct' | 'sanity';
+  youtubeUrl?: string;
+  vimeoUrl?: string;
+  directUrl?: string;
+  uploadedVideo?: { asset?: { _ref: string; url?: string } };
+  thumbnail?: any;
+  duration?: string;
+  caption?: string;
+}
+
 export interface GalleryData {
   year?: string;
   isVisible?: boolean;
   heading?: string;
   subheading?: string;
   imagesList?: GalleryItem[];
+  videosList?: GalleryVideoItem[];
+}
+
+export interface VideoItem {
+  title?: string;
+  description?: string;
+  videoType?: 'youtube' | 'vimeo' | 'direct' | 'sanity';
+  youtubeUrl?: string;
+  vimeoUrl?: string;
+  directUrl?: string;
+  uploadedVideo?: { asset?: { _ref: string; url?: string } };
+  thumbnail?: any;
+  duration?: string;
+  category?: string;
+  featured?: boolean;
+}
+
+export interface VideosData {
+  year?: string;
+  isVisible?: boolean;
+  heading?: string;
+  subheading?: string;
+  videosList?: VideoItem[];
+}
+
+export interface MediaCoverageItem {
+  outlet?: string;
+  headline?: string;
+  url?: string;
+  publishedDate?: string;
+  logo?: any;
+  coverageType?: string;
+  excerpt?: string;
+}
+
+export interface MediaCoverageData {
+  year?: string;
+  isVisible?: boolean;
+  heading?: string;
+  subheading?: string;
+  coverageList?: MediaCoverageItem[];
 }
 
 export interface CallForPapersData {
@@ -151,7 +212,6 @@ export interface CallForPapersData {
   enquiryEmail?: string;
   subtext?: string;
   templateUrl?: string;
-  // PDF downloads
   abstractBookVisibility?: 'show' | 'hide';
   abstractBookFile?: { asset?: { _ref: string; url?: string } };
   abstractBookLabel?: string;
@@ -179,13 +239,40 @@ export interface PartnersData {
   partnerGroups?: PartnerGroup[];
 }
 
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
 /**
- * Fetch data from Sanity with safe fallback handling
+ * Extracts the YouTube video ID from a full URL or bare ID string.
  */
-export async function fetchSanity<T = any>(query: string, params: Record<string, any> = {}): Promise<T | null> {
-  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) {
+export function getYouTubeId(input?: string): string | null {
+  if (!input) return null;
+  // Already just an ID (11 chars, no slashes)
+  if (/^[A-Za-z0-9_-]{11}$/.test(input.trim())) return input.trim();
+  try {
+    const url = new URL(input);
+    return (
+      url.searchParams.get('v') ||
+      (url.hostname === 'youtu.be' ? url.pathname.slice(1) : null)
+    );
+  } catch {
     return null;
   }
+}
+
+/**
+ * Extracts the Vimeo video ID from a full URL or bare ID string.
+ */
+export function getVimeoId(input?: string): string | null {
+  if (!input) return null;
+  if (/^\d+$/.test(input.trim())) return input.trim();
+  const match = input.match(/vimeo\.com\/(\d+)/);
+  return match ? match[1] : null;
+}
+
+// ─── Fetchers ─────────────────────────────────────────────────────────────────
+
+export async function fetchSanity<T = any>(query: string, params: Record<string, any> = {}): Promise<T | null> {
+  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return null;
   try {
     return await client.fetch<T>(query, params);
   } catch (error) {
@@ -194,40 +281,75 @@ export async function fetchSanity<T = any>(query: string, params: Record<string,
   }
 }
 
-// Section queries filtered by year
 export async function getSiteSettings(): Promise<SiteSettingsData | null> {
   return fetchSanity<SiteSettingsData>(`*[_type == "siteSettings"][0]`);
 }
 
-export async function getHeroData(year: string = "2026"): Promise<HeroData | null> {
+export async function getConferencePhase(year = '2026'): Promise<ConferencePhaseData | null> {
+  return fetchSanity<ConferencePhaseData>(
+    `*[_type == "conferencePhase" && (year == $year || !defined(year))][0]`,
+    { year }
+  );
+}
+
+export async function getHeroData(year = '2026'): Promise<HeroData | null> {
   return fetchSanity<HeroData>(`*[_type == "hero" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getTracksData(year: string = "2026"): Promise<TracksData | null> {
+export async function getTracksData(year = '2026'): Promise<TracksData | null> {
   return fetchSanity<TracksData>(`*[_type == "tracks" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getFeesData(year: string = "2026"): Promise<FeesData | null> {
+export async function getFeesData(year = '2026'): Promise<FeesData | null> {
   return fetchSanity<FeesData>(`*[_type == "fees" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getSpeakersData(year: string = "2026"): Promise<SpeakersData | null> {
+export async function getSpeakersData(year = '2026'): Promise<SpeakersData | null> {
   return fetchSanity<SpeakersData>(`*[_type == "speakersSection" || _type == "speakers" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getCommitteeData(year: string = "2026"): Promise<CommitteeData | null> {
+export async function getCommitteeData(year = '2026'): Promise<CommitteeData | null> {
   return fetchSanity<CommitteeData>(`*[_type == "committee" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getImportantDatesData(year: string = "2026"): Promise<ImportantDatesData | null> {
+export async function getImportantDatesData(year = '2026'): Promise<ImportantDatesData | null> {
   return fetchSanity<ImportantDatesData>(`*[_type == "importantDates" && (year == $year || !defined(year))][0]`, { year });
 }
 
-export async function getGalleryData(year: string = "2026"): Promise<GalleryData | null> {
-  return fetchSanity<GalleryData>(`*[_type == "gallery" && (year == $year || !defined(year))][0]`, { year });
+export async function getGalleryData(year = '2026'): Promise<GalleryData | null> {
+  return fetchSanity<GalleryData>(
+    `*[_type == "gallery" && (year == $year || !defined(year))][0]{
+      ...,
+      videosList[]{
+        ...,
+        uploadedVideo { asset->{ _ref, url } }
+      }
+    }`,
+    { year }
+  );
 }
 
-export async function getCallForPapersData(year: string = "2026"): Promise<CallForPapersData | null> {
+export async function getVideosData(year = '2026'): Promise<VideosData | null> {
+  return fetchSanity<VideosData>(
+    `*[_type == "videos" && (year == $year || !defined(year))][0]{
+      ...,
+      videosList[]{
+        ...,
+        uploadedVideo { asset->{ _ref, url } }
+      }
+    }`,
+    { year }
+  );
+}
+
+export async function getMediaCoverageData(year = '2026'): Promise<MediaCoverageData | null> {
+  return fetchSanity<MediaCoverageData>(
+    `*[_type == "mediaCoverage" && (year == $year || !defined(year))][0]`,
+    { year }
+  );
+}
+
+export async function getCallForPapersData(year = '2026'): Promise<CallForPapersData | null> {
   return fetchSanity<CallForPapersData>(
     `*[_type == "callForPapers" && (year == $year || !defined(year))][0]{
       ...,
@@ -238,13 +360,13 @@ export async function getCallForPapersData(year: string = "2026"): Promise<CallF
   );
 }
 
-export async function getPartnersData(year: string = "2026"): Promise<PartnersData | null> {
+export async function getPartnersData(year = '2026'): Promise<PartnersData | null> {
   return fetchSanity<PartnersData>(`*[_type == "partners" && (year == $year || !defined(year))][0]`, { year });
 }
 
 export async function getAvailableYears(): Promise<string[]> {
   const years = await fetchSanity<string[]>(`array::unique(*[defined(year)].year)`);
-  if (!years || years.length === 0) return ["2026"];
+  if (!years || years.length === 0) return ['2026'];
   const sorted = years.filter(Boolean).sort((a, b) => b.localeCompare(a));
-  return sorted.length > 0 ? sorted : ["2026"];
+  return sorted.length > 0 ? sorted : ['2026'];
 }
