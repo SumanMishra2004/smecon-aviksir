@@ -2,7 +2,7 @@
   container-type: inline-size;
   position: relative;
   isolation: isolate;
-  aspect-ratio: 2;
+  min-height: 100svh;
   margin-top: max(0px, calc(76px - 5.64vw));
   color: #240e06;
   background: linear-gradient(#fff7eac9, #fff1df88 66%, transparent 92%),
@@ -108,7 +108,6 @@
   position: absolute;
   inset: 0 0 0 50%;
 }
-.hero { max-width: 1920px; margin-inline: auto; }
 
 @media (max-width: 1500px) {
   .hero {

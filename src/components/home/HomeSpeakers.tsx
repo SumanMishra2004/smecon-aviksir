@@ -15,7 +15,7 @@ export default function HomeSpeakers({ data }: { data?: SpeakersData | null }) {
 
   return (
     <section id="speakers" className="bg-[var(--color-surface-low)] py-20">
-      <div className="w-full px-4 sm:px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section header */}
         <div className="text-center mb-2">
           <p className="text-xs uppercase tracking-widest text-[var(--color-outline)] mb-2">

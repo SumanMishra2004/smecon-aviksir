@@ -65,7 +65,7 @@ export default async function Home() {
         gallery={galleryData}
         registration={cfpData?.primaryButton?.url || heroData?.primaryButton?.url || "#contact"}
       />
-      <HomeAbout committeeData={committeeData} />
+   
       <HomeTracks data={tracksData} />
       <HomeSpeakers data={speakersData} />
       <HomeSchedule data={datesData} />
