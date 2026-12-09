@@ -1,5 +1,4 @@
 import {
-  getSiteSettings,
   getHeroData,
   getTracksData,
   getSpeakersData,
@@ -13,7 +12,7 @@ import {
   getVideosData,
   getMediaCoverageData,
 } from "@/lib/sanity";
-import HomeHero from "@/components/home/HomeHero";
+import DesktopHero from "@/components/home/DesktopHero";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeTracks from "@/components/home/HomeTracks";
 import HomeSpeakers from "@/components/home/HomeSpeakers";
@@ -30,7 +29,6 @@ export const revalidate = 60;
 
 export default async function Home() {
   const [
-    siteSettings,
     phaseData,
     heroData,
     tracksData,
@@ -44,7 +42,6 @@ export default async function Home() {
     videosData,
     mediaCoverageData,
   ] = await Promise.all([
-    getSiteSettings(),
     getConferencePhase("2026"),
     getHeroData("2026"),
     getTracksData("2026"),
@@ -64,12 +61,9 @@ export default async function Home() {
 
   return (
     <main>
-      <HomeHero
-        data={heroData}
-        cfpData={cfpData}
-        phaseData={phaseData}
-        videosData={videosData}
-        galleryData={galleryData}
+      <DesktopHero
+        gallery={galleryData}
+        registration={cfpData?.primaryButton?.url || heroData?.primaryButton?.url || "#contact"}
       />
       <HomeAbout committeeData={committeeData} />
       <HomeTracks data={tracksData} />
