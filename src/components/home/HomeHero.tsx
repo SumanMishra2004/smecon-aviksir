@@ -539,7 +539,7 @@ export default function HomeHero({
                   download
                   className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 border-2"
                   style={{
-                    background: "rgba(255,255,255,0.55)",
+                    background: "rgba(231, 20, 20, 0.55)!",
                     backdropFilter: "blur(6px)",
                     borderColor: "#c8a080",
                     color: "#2a1a0e",
@@ -665,10 +665,10 @@ export default function HomeHero({
         }}
       >
         <div className="flex items-stretch divide-x divide-[#e0c8b0]">
-          <StatItem icon={<ParticipantsIcon />} number="500+"  label="Participants" />
-          <StatItem icon={<SpeakersIcon />}     number="50+"   label="Expert Speakers" />
-          <StatItem icon={<SessionsIcon />}     number="20+"   label="Technical Sessions" />
-          <StatItem icon={<PartnersIcon />}     number="100+"  label="Industry & Academic Partners" />
+          <StatItem icon={<ParticipantsIcon />} number="100+"  label="Participants" />
+          <StatItem icon={<SpeakersIcon />}     number="5+"   label="Expert Speakers" />
+          <StatItem icon={<SessionsIcon />}     number="10+"   label="Technical Sessions" />
+          <StatItem icon={<PartnersIcon />}     number="7+"  label="Industry & Academic Partners" />
         </div>
       </motion.div>
     </section>

@@ -64,6 +64,8 @@ export default async function Home() {
       <DesktopHero
         gallery={galleryData}
         registration={cfpData?.primaryButton?.url || heroData?.primaryButton?.url || "#contact"}
+        cfpData={cfpData}
+        phaseData={phaseData}
       />
    
       <HomeTracks data={tracksData} />

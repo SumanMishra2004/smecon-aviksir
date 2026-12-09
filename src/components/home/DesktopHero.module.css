@@ -16,19 +16,28 @@
   display: flex;
   align-items: center;
 }
-.hero a {
+.hero a, .btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero a {
   gap: .6cqw;
   transition: color .18s, box-shadow .18s, background .18s;
+}
+.btn {
+  gap: .6cqw;
 }
 .hero a:focus-visible { outline: 3px solid #1554a0; outline-offset: 3px; }
 .primary {
   color: white;
-  background: linear-gradient(115deg,#de3100,#e54302);
+  background: #d44c0d;
   border: 1px solid white;
   border-radius: 99px;
 }
-.primary:hover { background: #bd3000; box-shadow: 0 .3cqw .6cqw #aa430025; }
+.primary:hover { background: #b03a08; box-shadow: 0 .3cqw .6cqw #aa430040; }
 .copy { position: absolute; left: 4.75%; top: 17.6%; }
 .badge {
   width: fit-content;
@@ -73,13 +82,32 @@
 .details p:last-child { font-size: .735cqw; }
 .details small { display: block; font-size: .71cqw; }
 .details svg, .stats svg { width: 1.95cqw; height: 1.95cqw; color: #eb4200; flex: none; }
-.actions { position: absolute; top: 24.65cqw; gap: 1.18cqw; }
-.actions a { width: 11.55cqw; height: 3.25cqw; font-size: .92cqw; font-weight: 600; }
+.actions { position: absolute; top: 24.65cqw; gap: 1.18cqw; flex-wrap: nowrap; }
+.actions a,
+.actions .btn {
+  width: fit-content;
+  white-space: nowrap;
+  padding: 0 1.4cqw;
+  height: 3.25cqw;
+  font-size: .92cqw;
+  font-weight: 600;
+}
 .actions .primary { box-shadow: 0 .35cqw .6cqw #ba560d24; }
-.actions a:last-child { border: 1px solid #e43600; border-radius: 99px; width: 12.8cqw; }
-.actions a:last-child:hover { background: #ffdfc2; }
-.actions svg { width: 1.24cqw; height: 1.24cqw; }
-.actions a:last-child svg { width: 1.5cqw; height: 1.5cqw; color: #761d00; }
+.secondary {
+  border: 1px solid #e43600;
+  border-radius: 99px;
+  color: #240e06;
+  width: fit-content !important;
+  white-space: nowrap;
+  padding: 0 1.4cqw;
+  height: 3.25cqw;
+  font-size: .92cqw;
+  font-weight: 600;
+}
+.secondary:hover { background: #ffdfc2; }
+.actions svg { width: 1.24cqw; height: 1.24cqw; flex-shrink: 0; }
+.secondary svg { width: 1.5cqw !important; height: 1.5cqw !important; color: #761d00; flex-shrink: 0; }
+.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
 .stats {
   position: absolute;
   left: 15.85%;
@@ -140,8 +168,8 @@
   .details small { font-size: 12px; }
   .details svg { width: 24px; height: 24px; }
   .actions { gap: 14px; }
-  .actions a, .actions a:last-child { width: auto; min-height: 46px; height: auto; padding: 10px 22px; font-size: 15px; gap: 9px; }
-  .actions a svg, .actions a:last-child svg { width: 20px; height: 20px; }
+  .actions a, .actions .btn, .actions a:last-child, .secondary { width: auto; min-height: 46px; height: auto; padding: 10px 22px; font-size: 15px; gap: 9px; white-space: nowrap; }
+  .actions a svg, .actions .btn svg, .secondary svg { width: 20px !important; height: 20px !important; flex-shrink: 0; }
   .collage { position: relative; inset: auto; width: 100%; aspect-ratio: 1 / .64; }
   .collage > div { top: -20%; bottom: auto; aspect-ratio: 1; }
   .stats { grid-column: 1 / -1; width: 88%; margin-left: 4%; height: auto; padding: 14px 0; border-radius: 20px; }
@@ -190,7 +218,7 @@
   .badge { font-size: clamp(11px, 3.2vw, 14px); gap: 6px; padding: 7px 9px; }
   .badge svg { width: 16px; height: 16px; }
   .actions { flex-direction: column; gap: 10px; }
-  .actions a, .actions a:last-child { width: 100%; }
+  .actions a, .actions .btn, .secondary { width: 100% !important; }
   .stats li, .stats li:nth-child(3), .stats li:last-child { padding: 0 2.5vw; font-size: 12px; gap: 6px; }
   .stats svg, .stats li:last-child svg { width: 26px; height: 26px; }
   .stats strong { font-size: 19px; }
