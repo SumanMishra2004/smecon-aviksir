@@ -66,7 +66,7 @@ export default function Navbar({ data }: { data?: SiteSettingsData | null }) {
         </Link>
 
         {/* CENTER: Nav links */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <NavLink key={link.href} label={link.label} href={link.href} />
           ))}
@@ -76,7 +76,7 @@ export default function Navbar({ data }: { data?: SiteSettingsData | null }) {
         <div className="flex items-center gap-2">
           <Link
             href="/#contact"
-            className="hidden md:inline-flex bg-[#914630] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#7a3927] transition-colors"
+            className="hidden lg:inline-flex bg-[#914630] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#7a3927] transition-colors"
           >
             Explore SMECon
           </Link>
@@ -84,7 +84,7 @@ export default function Navbar({ data }: { data?: SiteSettingsData | null }) {
             SM
           </div>
           <button
-            className="md:hidden p-2 text-[#54433e]"
+            className="lg:hidden p-2 text-[#54433e]"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -95,7 +95,7 @@ export default function Navbar({ data }: { data?: SiteSettingsData | null }) {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="md:hidden fixed inset-x-0 top-[76px] bg-[#FBF7EF] border-b border-[#E6D9C9] z-40 px-4 pb-4 shadow-md">
+        <div className="lg:hidden fixed inset-x-0 top-[76px] bg-[#FBF7EF] border-b border-[#E6D9C9] z-40 px-4 pb-4 shadow-md">
           {NAV_LINKS.map((link) => (
             <div key={link.href} className="block py-3 border-b last:border-0" style={{ borderColor: "var(--color-outline-variant)" }}>
               <NavLink

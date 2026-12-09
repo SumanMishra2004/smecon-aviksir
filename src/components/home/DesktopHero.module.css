@@ -180,7 +180,7 @@
 @media (max-width: 767px) {
   .hero { padding-top: 24px; padding-bottom: 18vw; background-size: cover, auto 52%; }
   .copy h2 br, .tagline br { display: none; }
-  .copy h2 br::after { content: " "; }
+
   .details { display: grid; gap: 12px; margin: 20px auto; }
   .details p, .details p:nth-child(2), .details p:last-child { padding: 0; border: 0; gap: 12px; font-size: 14px; }
   .stats { grid-template-columns: 1fr 1fr; gap: 16px 0; }
